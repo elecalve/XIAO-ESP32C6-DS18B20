@@ -1,4 +1,4 @@
-# XIAO-ESP32C6-DS18B20
+# XIAO-ESP32C6-DS18B20-Zigbee
 Sonde de température pour piscine en Zigbee avec accu
 
 
