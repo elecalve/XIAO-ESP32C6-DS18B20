@@ -24,14 +24,17 @@ La version 4_1 ajoute la mise en veille profonde (deep sleep) entre les mesures 
 
 1.2 Évolution vers la version basse consommation
 Le XIAO passe presque tout son temps en deep sleep (15 µA de consommation annoncée par Seeed Studio pour la carte).
+
 1.3 Principe général de fonctionnement
 Toutes les WAKE_INTERVAL_S secondes (5 min) il se réveille et exécute UN cycle, puis se rendort :
- Réveil → mesure du DS18B20 (radio ÉTEINTE) → faut-il envoyer ?
-                                                                                              ├─ non : → retour immédiat en veille
-                                                                                              └─ oui : → démarre Zigbee, 
-→ se rattache au réseau,
-                                                                                                             → envoie la température, 
-                                                                                                             → retour en veille
+
+ 
+    Réveil → mesure du DS18B20 (radio ÉTEINTE) → faut-il envoyer ?
+                                                     ├─ non : → retour immédiat en veille
+                                                     └─ oui : → démarre Zigbee, 
+                                                              → se rattache au réseau,
+                                                              → envoie la température, 
+                                                              → retour en veille
     Envoi décidé si l'UNE de ces conditions est vraie :
       - c'est un démarrage à froid (mise sous tension, RESET, téléversement),
       - rien n'a encore été envoyé,
